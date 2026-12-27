@@ -1,0 +1,710 @@
+export const TEMPLATE_CATEGORIES = [
+  { id: 'all', label: 'All (24)' },
+  { id: 'dark-red', label: 'Dark Red' },
+  { id: 'stealth', label: 'Stealth' },
+  { id: 'accents', label: 'Accents' },
+  { id: 'layouts', label: 'Layouts' }
+];
+
+const BASE_FONTS = {
+  sans: "'Inter', system-ui, -apple-system, sans-serif",
+  display: "'Space Grotesk', 'Inter', system-ui, sans-serif",
+  mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
+};
+
+export const TEMPLATE_PRESETS = [
+  // ── Category A: Signature Dark Red & Crimson ────────────────────────────────
+  {
+    id: 'obsidian-crimson',
+    name: 'Obsidian Crimson',
+    category: 'dark-red',
+    categoryLabel: 'Dark Red',
+    description: 'Default deep obsidian black with sharp crimson red highlights and subtle glow.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#08080A',
+      '--bg-secondary': '#0D0D11',
+      '--surface-card': '#121216',
+      '--surface-elevated': '#16161B',
+      '--border-subtle': '#27272A',
+      '--border-accent': 'rgba(220, 38, 38, 0.30)',
+      '--accent': '#DC2626',
+      '--accent-bright': '#EF4444',
+      '--accent-soft': 'rgba(220, 38, 38, 0.12)',
+      '--text-primary': '#F4F4F5',
+      '--text-muted': '#A1A1AA',
+      '--radius-card': '1rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'grid',
+    glow: '0 0 28px -10px rgba(220, 38, 38, 0.38)'
+  },
+  {
+    id: 'blood-moon-minimal',
+    name: 'Blood Moon Minimal',
+    category: 'dark-red',
+    categoryLabel: 'Dark Red',
+    description: 'Ultra-dark matte black paired with muted, restrained ruby accents.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#060506',
+      '--bg-secondary': '#0B090A',
+      '--surface-card': '#100D0F',
+      '--surface-elevated': '#151113',
+      '--border-subtle': '#241C20',
+      '--border-accent': 'rgba(159, 18, 57, 0.38)',
+      '--accent': '#9F1239',
+      '--accent-bright': '#BE123C',
+      '--accent-soft': 'rgba(159, 18, 57, 0.14)',
+      '--text-primary': '#F5F0F2',
+      '--text-muted': '#A0959A',
+      '--radius-card': '0.875rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'none',
+    glow: '0 0 26px -12px rgba(159, 18, 57, 0.42)'
+  },
+  {
+    id: 'red-team-ops',
+    name: 'Red Team Ops',
+    category: 'dark-red',
+    categoryLabel: 'Dark Red',
+    description: 'Tactical slate-black with crisp vermilion highlights and technical grid lines.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#090B0E',
+      '--bg-secondary': '#0E1116',
+      '--surface-card': '#13171E',
+      '--surface-elevated': '#181D26',
+      '--border-subtle': '#262D3A',
+      '--border-accent': 'rgba(234, 88, 12, 0.35)',
+      '--accent': '#E11D48',
+      '--accent-bright': '#FB7185',
+      '--accent-soft': 'rgba(225, 29, 72, 0.12)',
+      '--text-primary': '#F1F5F9',
+      '--text-muted': '#94A3B8',
+      '--radius-card': '0.5rem',
+      '--radius-btn': '0.375rem',
+      '--font-heading': BASE_FONTS.mono,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'grid',
+    glow: '0 0 24px -10px rgba(225, 29, 72, 0.36)'
+  },
+  {
+    id: 'carbon-scarlet',
+    name: 'Carbon Scarlet',
+    category: 'dark-red',
+    categoryLabel: 'Dark Red',
+    description: 'Carbon-textured dark cards with bright scarlet CTAs and strong contrast.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#0A0A0B',
+      '--bg-secondary': '#101012',
+      '--surface-card': '#141417',
+      '--surface-elevated': '#1A1A1E',
+      '--border-subtle': '#2E2E34',
+      '--border-accent': 'rgba(239, 68, 68, 0.38)',
+      '--accent': '#EF4444',
+      '--accent-bright': '#F87171',
+      '--accent-soft': 'rgba(239, 68, 68, 0.12)',
+      '--text-primary': '#FAFAFA',
+      '--text-muted': '#A1A1AA',
+      '--radius-card': '0.75rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'carbon',
+    glow: '0 0 30px -10px rgba(239, 68, 68, 0.4)'
+  },
+  {
+    id: 'crimson-terminal',
+    name: 'Crimson Terminal',
+    category: 'dark-red',
+    categoryLabel: 'Dark Red',
+    description: 'Monospace-forward layout with dark maroon borders and crisp terminal feel.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#070405',
+      '--bg-secondary': '#0C0708',
+      '--surface-card': '#120A0C',
+      '--surface-elevated': '#180E10',
+      '--border-subtle': '#2E1A1E',
+      '--border-accent': 'rgba(220, 38, 38, 0.42)',
+      '--accent': '#DC2626',
+      '--accent-bright': '#F87171',
+      '--accent-soft': 'rgba(220, 38, 38, 0.14)',
+      '--text-primary': '#FCECEC',
+      '--text-muted': '#B09297',
+      '--radius-card': '0.25rem',
+      '--radius-btn': '0.25rem',
+      '--font-heading': BASE_FONTS.mono,
+      '--font-body': BASE_FONTS.mono
+    },
+    pattern: 'grid',
+    glow: '0 0 26px -10px rgba(220, 38, 38, 0.42)'
+  },
+  {
+    id: 'phantom-ruby',
+    name: 'Phantom Ruby',
+    category: 'dark-red',
+    categoryLabel: 'Dark Red',
+    description: 'Frosted dark cards floating over a soft ambient ruby glow.',
+    layoutVariant: 'glass',
+    vars: {
+      '--bg-primary': '#09070B',
+      '--bg-secondary': '#0E0B12',
+      '--surface-card': 'rgba(20, 15, 22, 0.78)',
+      '--surface-elevated': 'rgba(28, 21, 31, 0.85)',
+      '--border-subtle': 'rgba(255, 255, 255, 0.08)',
+      '--border-accent': 'rgba(225, 29, 72, 0.36)',
+      '--accent': '#E11D48',
+      '--accent-bright': '#F43F5E',
+      '--accent-soft': 'rgba(225, 29, 72, 0.14)',
+      '--text-primary': '#F5F3F7',
+      '--text-muted': '#A69EB0',
+      '--radius-card': '1.25rem',
+      '--radius-btn': '0.75rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'radial',
+    glow: '0 8px 36px -12px rgba(225, 29, 72, 0.42)'
+  },
+
+  // ── Category B: Monochrome & Tactical Stealth ──────────────────────────────
+  {
+    id: 'zero-day-noir',
+    name: 'Zero-Day Noir',
+    category: 'stealth',
+    categoryLabel: 'Stealth',
+    description: 'Pure black and razor-sharp white contrast with zero distraction.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#000000',
+      '--bg-secondary': '#050505',
+      '--surface-card': '#0A0A0A',
+      '--surface-elevated': '#111111',
+      '--border-subtle': '#222222',
+      '--border-accent': 'rgba(255, 255, 255, 0.45)',
+      '--accent': '#FFFFFF',
+      '--accent-bright': '#E4E4E7',
+      '--accent-soft': 'rgba(255, 255, 255, 0.10)',
+      '--text-primary': '#FFFFFF',
+      '--text-muted': '#A1A1AA',
+      '--radius-card': '0.5rem',
+      '--radius-btn': '0.375rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#000000'
+    },
+    pattern: 'none',
+    glow: '0 0 24px -12px rgba(255, 255, 255, 0.25)'
+  },
+  {
+    id: 'stealth-graphite',
+    name: 'Stealth Graphite',
+    category: 'stealth',
+    categoryLabel: 'Stealth',
+    description: 'Brushed charcoal surfaces with thin silver borders and calm precision.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#0D0E10',
+      '--bg-secondary': '#121316',
+      '--surface-card': '#17191D',
+      '--surface-elevated': '#1E2025',
+      '--border-subtle': '#2E323A',
+      '--border-accent': 'rgba(203, 213, 225, 0.35)',
+      '--accent': '#CBD5E1',
+      '--accent-bright': '#E2E8F0',
+      '--accent-soft': 'rgba(203, 213, 225, 0.10)',
+      '--text-primary': '#F8FAFC',
+      '--text-muted': '#94A3B8',
+      '--radius-card': '0.75rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#0F172A'
+    },
+    pattern: 'dots',
+    glow: '0 0 24px -14px rgba(226, 232, 240, 0.28)'
+  },
+  {
+    id: 'shadow-architect',
+    name: 'Shadow Architect',
+    category: 'stealth',
+    categoryLabel: 'Stealth',
+    description: 'Architectural dark brutalism with razor-sharp 0px corners and crisp rules.',
+    layoutVariant: 'brutalist',
+    vars: {
+      '--bg-primary': '#09090B',
+      '--bg-secondary': '#0C0C0E',
+      '--surface-card': '#111114',
+      '--surface-elevated': '#16161A',
+      '--border-subtle': '#323238',
+      '--border-accent': 'rgba(244, 244, 245, 0.65)',
+      '--accent': '#F4F4F5',
+      '--accent-bright': '#FFFFFF',
+      '--accent-soft': 'rgba(244, 244, 245, 0.08)',
+      '--text-primary': '#F4F4F5',
+      '--text-muted': '#A1A1AA',
+      '--radius-card': '0px',
+      '--radius-btn': '0px',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#09090B'
+    },
+    pattern: 'grid',
+    glow: 'none'
+  },
+  {
+    id: 'void-minimal',
+    name: 'Void Minimal',
+    category: 'stealth',
+    categoryLabel: 'Stealth',
+    description: 'Maximum breathing room with ultra-thin hairline dividers and quiet focus.',
+    layoutVariant: 'editorial',
+    vars: {
+      '--bg-primary': '#070708',
+      '--bg-secondary': '#0A0A0C',
+      '--surface-card': '#0D0D10',
+      '--surface-elevated': '#121216',
+      '--border-subtle': '#1F1F24',
+      '--border-accent': 'rgba(161, 161, 170, 0.35)',
+      '--accent': '#E4E4E7',
+      '--accent-bright': '#FFFFFF',
+      '--accent-soft': 'rgba(228, 228, 231, 0.08)',
+      '--text-primary': '#F4F4F5',
+      '--text-muted': '#8E8E98',
+      '--radius-card': '0.5rem',
+      '--radius-btn': '0.375rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#09090B'
+    },
+    pattern: 'none',
+    glow: 'none'
+  },
+  {
+    id: 'titanium-executive',
+    name: 'Titanium Executive',
+    category: 'stealth',
+    categoryLabel: 'Stealth',
+    description: 'Founder-first dark metallic grey crafted for executive clarity.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#0E1013',
+      '--bg-secondary': '#13161B',
+      '--surface-card': '#181C22',
+      '--surface-elevated': '#1F242C',
+      '--border-subtle': '#2E3540',
+      '--border-accent': 'rgba(148, 163, 184, 0.42)',
+      '--accent': '#94A3B8',
+      '--accent-bright': '#CBD5E1',
+      '--accent-soft': 'rgba(148, 163, 184, 0.12)',
+      '--text-primary': '#F1F5F9',
+      '--text-muted': '#94A3B8',
+      '--radius-card': '0.875rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#0F172A'
+    },
+    pattern: 'none',
+    glow: '0 6px 26px -14px rgba(148, 163, 184, 0.25)'
+  },
+  {
+    id: 'ghost-shell',
+    name: 'Ghost Shell',
+    category: 'stealth',
+    categoryLabel: 'Stealth',
+    description: 'Muted slate-dark canvas with subtle frosted translucent cards.',
+    layoutVariant: 'glass',
+    vars: {
+      '--bg-primary': '#090B0E',
+      '--bg-secondary': '#0D1014',
+      '--surface-card': 'rgba(18, 22, 28, 0.72)',
+      '--surface-elevated': 'rgba(24, 29, 36, 0.84)',
+      '--border-subtle': 'rgba(148, 163, 184, 0.14)',
+      '--border-accent': 'rgba(203, 213, 225, 0.30)',
+      '--accent': '#CBD5E1',
+      '--accent-bright': '#F1F5F9',
+      '--accent-soft': 'rgba(203, 213, 225, 0.10)',
+      '--text-primary': '#F1F5F9',
+      '--text-muted': '#94A3B8',
+      '--radius-card': '1rem',
+      '--radius-btn': '0.625rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#0F172A'
+    },
+    pattern: 'dots',
+    glow: '0 8px 32px -16px rgba(148, 163, 184, 0.24)'
+  },
+
+  // ── Category C: Offensive Cyber Accents ────────────────────────────────────
+  {
+    id: 'emerald-breach',
+    name: 'Emerald Breach',
+    category: 'accents',
+    categoryLabel: 'Accents',
+    description: 'Dark obsidian paired with restrained matrix terminal emerald green.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#060908',
+      '--bg-secondary': '#0A0F0D',
+      '--surface-card': '#0F1613',
+      '--surface-elevated': '#141E1A',
+      '--border-subtle': '#1F2F28',
+      '--border-accent': 'rgba(16, 185, 129, 0.36)',
+      '--accent': '#10B981',
+      '--accent-bright': '#34D399',
+      '--accent-soft': 'rgba(16, 185, 129, 0.12)',
+      '--text-primary': '#ECFDF5',
+      '--text-muted': '#8FA89C',
+      '--radius-card': '0.875rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#04120C'
+    },
+    pattern: 'grid',
+    glow: '0 0 28px -10px rgba(16, 185, 129, 0.36)'
+  },
+  {
+    id: 'amber-alert',
+    name: 'Amber Alert',
+    category: 'accents',
+    categoryLabel: 'Accents',
+    description: 'Tactical matte black with sharp amber/gold warning accents.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#090806',
+      '--bg-secondary': '#0F0D0A',
+      '--surface-card': '#15120E',
+      '--surface-elevated': '#1C1812',
+      '--border-subtle': '#2E281F',
+      '--border-accent': 'rgba(245, 158, 11, 0.38)',
+      '--accent': '#F59E0B',
+      '--accent-bright': '#FBBF24',
+      '--accent-soft': 'rgba(245, 158, 11, 0.12)',
+      '--text-primary': '#FFFBEB',
+      '--text-muted': '#AEA392',
+      '--radius-card': '0.75rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#140F03'
+    },
+    pattern: 'grid',
+    glow: '0 0 28px -10px rgba(245, 158, 11, 0.34)'
+  },
+  {
+    id: 'cobalt-exploit',
+    name: 'Cobalt Exploit',
+    category: 'accents',
+    categoryLabel: 'Accents',
+    description: 'Deep midnight black with electric steel blue accents.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#06080D',
+      '--bg-secondary': '#0A0E16',
+      '--surface-card': '#0F1521',
+      '--surface-elevated': '#151D2D',
+      '--border-subtle': '#222E44',
+      '--border-accent': 'rgba(59, 130, 246, 0.38)',
+      '--accent': '#3B82F6',
+      '--accent-bright': '#60A5FA',
+      '--accent-soft': 'rgba(59, 130, 246, 0.12)',
+      '--text-primary': '#EFF6FF',
+      '--text-muted': '#94A3B8',
+      '--radius-card': '0.875rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#FFFFFF'
+    },
+    pattern: 'grid',
+    glow: '0 0 28px -10px rgba(59, 130, 246, 0.38)'
+  },
+  {
+    id: 'violet-kernel',
+    name: 'Violet Kernel',
+    category: 'accents',
+    categoryLabel: 'Accents',
+    description: 'Rich obsidian base with muted cyber violet engineering accents.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#08070C',
+      '--bg-secondary': '#0D0B14',
+      '--surface-card': '#13101D',
+      '--surface-elevated': '#1A1627',
+      '--border-subtle': '#2B243E',
+      '--border-accent': 'rgba(139, 92, 246, 0.38)',
+      '--accent': '#8B5CF6',
+      '--accent-bright': '#A78BFA',
+      '--accent-soft': 'rgba(139, 92, 246, 0.13)',
+      '--text-primary': '#F5F3FF',
+      '--text-muted': '#A09AB2',
+      '--radius-card': '1rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#FFFFFF'
+    },
+    pattern: 'radial',
+    glow: '0 0 28px -10px rgba(139, 92, 246, 0.38)'
+  },
+  {
+    id: 'cyan-packet',
+    name: 'Cyan Packet',
+    category: 'accents',
+    categoryLabel: 'Accents',
+    description: 'Dark navy-black with sharp ice cyan packet-analysis highlights.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#050A0C',
+      '--bg-secondary': '#091114',
+      '--surface-card': '#0D171B',
+      '--surface-elevated': '#122026',
+      '--border-subtle': '#1D323A',
+      '--border-accent': 'rgba(6, 182, 212, 0.38)',
+      '--accent': '#06B6D4',
+      '--accent-bright': '#22D3EE',
+      '--accent-soft': 'rgba(6, 182, 212, 0.12)',
+      '--text-primary': '#ECFEFF',
+      '--text-muted': '#8BA5AD',
+      '--radius-card': '0.75rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#041216'
+    },
+    pattern: 'dots',
+    glow: '0 0 28px -10px rgba(6, 182, 212, 0.36)'
+  },
+  {
+    id: 'copper-hardware',
+    name: 'Copper Hardware',
+    category: 'accents',
+    categoryLabel: 'Accents',
+    description: 'Matte industrial black accented with brushed copper and bronze.',
+    layoutVariant: 'default',
+    vars: {
+      '--bg-primary': '#0A0807',
+      '--bg-secondary': '#100D0B',
+      '--surface-card': '#161210',
+      '--surface-elevated': '#1D1714',
+      '--border-subtle': '#302721',
+      '--border-accent': 'rgba(217, 119, 6, 0.38)',
+      '--accent': '#D97706',
+      '--accent-bright': '#F59E0B',
+      '--accent-soft': 'rgba(217, 119, 6, 0.12)',
+      '--text-primary': '#FAF5F0',
+      '--text-muted': '#A9998D',
+      '--radius-card': '0.625rem',
+      '--radius-btn': '0.375rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans,
+      '--accent-fg': '#140B03'
+    },
+    pattern: 'carbon',
+    glow: '0 0 28px -12px rgba(217, 119, 6, 0.36)'
+  },
+
+  // ── Category D: Structural Layout Variants ─────────────────────────────────
+  {
+    id: 'bento-cyber',
+    name: 'Bento Cyber',
+    category: 'layouts',
+    categoryLabel: 'Layouts',
+    description: 'Modular bento-box card layout with crisp crimson framing.',
+    layoutVariant: 'bento',
+    vars: {
+      '--bg-primary': '#08080A',
+      '--bg-secondary': '#0C0C10',
+      '--surface-card': '#121216',
+      '--surface-elevated': '#18181E',
+      '--border-subtle': '#27272A',
+      '--border-accent': 'rgba(220, 38, 38, 0.34)',
+      '--accent': '#DC2626',
+      '--accent-bright': '#EF4444',
+      '--accent-soft': 'rgba(220, 38, 38, 0.12)',
+      '--text-primary': '#F4F4F5',
+      '--text-muted': '#A1A1AA',
+      '--radius-card': '1.25rem',
+      '--radius-btn': '0.75rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'dots',
+    glow: '0 0 28px -10px rgba(220, 38, 38, 0.32)'
+  },
+  {
+    id: 'split-dossier',
+    name: 'Split Dossier',
+    category: 'layouts',
+    categoryLabel: 'Layouts',
+    description: 'Fixed left identity dossier sidebar with scrolling right content feed.',
+    layoutVariant: 'split',
+    vars: {
+      '--bg-primary': '#08080B',
+      '--bg-secondary': '#0C0C10',
+      '--surface-card': '#111116',
+      '--surface-elevated': '#16161C',
+      '--border-subtle': '#26262E',
+      '--border-accent': 'rgba(220, 38, 38, 0.32)',
+      '--accent': '#DC2626',
+      '--accent-bright': '#EF4444',
+      '--accent-soft': 'rgba(220, 38, 38, 0.12)',
+      '--text-primary': '#F4F4F5',
+      '--text-muted': '#A1A1AA',
+      '--radius-card': '0.75rem',
+      '--radius-btn': '0.5rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'none',
+    glow: '0 0 26px -12px rgba(220, 38, 38, 0.34)'
+  },
+  {
+    id: 'command-deck',
+    name: 'Command Deck',
+    category: 'layouts',
+    categoryLabel: 'Layouts',
+    description: 'Dashboard-style telemetry deck spotlighting 50+ Labs and 800+ Finding.',
+    layoutVariant: 'command',
+    vars: {
+      '--bg-primary': '#07080B',
+      '--bg-secondary': '#0B0D12',
+      '--surface-card': '#10131A',
+      '--surface-elevated': '#161A23',
+      '--border-subtle': '#252B37',
+      '--border-accent': 'rgba(239, 68, 68, 0.36)',
+      '--accent': '#EF4444',
+      '--accent-bright': '#F87171',
+      '--accent-soft': 'rgba(239, 68, 68, 0.12)',
+      '--text-primary': '#F4F4F5',
+      '--text-muted': '#9CA3AF',
+      '--radius-card': '0.625rem',
+      '--radius-btn': '0.375rem',
+      '--font-heading': BASE_FONTS.mono,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'grid',
+    glow: '0 0 26px -10px rgba(239, 68, 68, 0.36)'
+  },
+  {
+    id: 'editorial-founder',
+    name: 'Editorial Founder',
+    category: 'layouts',
+    categoryLabel: 'Layouts',
+    description: 'Wide magazine-style typography showcasing the Founder journey cleanly.',
+    layoutVariant: 'editorial',
+    vars: {
+      '--bg-primary': '#0A0909',
+      '--bg-secondary': '#0F0E0E',
+      '--surface-card': '#141313',
+      '--surface-elevated': '#1B1919',
+      '--border-subtle': '#2B2828',
+      '--border-accent': 'rgba(220, 38, 38, 0.30)',
+      '--accent': '#DC2626',
+      '--accent-bright': '#EF4444',
+      '--accent-soft': 'rgba(220, 38, 38, 0.10)',
+      '--text-primary': '#F6F4F2',
+      '--text-muted': '#A69F9D',
+      '--radius-card': '0.5rem',
+      '--radius-btn': '9999px',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'none',
+    glow: '0 6px 26px -16px rgba(220, 38, 38, 0.3)'
+  },
+  {
+    id: 'brutalist-sec',
+    name: 'Brutalist Sec',
+    category: 'layouts',
+    categoryLabel: 'Layouts',
+    description: 'Bold oversized display typography, sharp 0px edges, high-contrast borders.',
+    layoutVariant: 'brutalist',
+    vars: {
+      '--bg-primary': '#080808',
+      '--bg-secondary': '#0C0C0C',
+      '--surface-card': '#111111',
+      '--surface-elevated': '#181818',
+      '--border-subtle': '#3F3F46',
+      '--border-accent': 'rgba(239, 68, 68, 0.72)',
+      '--accent': '#DC2626',
+      '--accent-bright': '#EF4444',
+      '--accent-soft': 'rgba(220, 38, 38, 0.16)',
+      '--text-primary': '#FFFFFF',
+      '--text-muted': '#A1A1AA',
+      '--radius-card': '0px',
+      '--radius-btn': '0px',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.mono
+    },
+    pattern: 'grid',
+    glow: 'none'
+  },
+  {
+    id: 'glass-matrix',
+    name: 'Glass Matrix',
+    category: 'layouts',
+    categoryLabel: 'Layouts',
+    description: 'Layered translucent dark glass cards over a subtle dot-grid backdrop.',
+    layoutVariant: 'glass',
+    vars: {
+      '--bg-primary': '#07080C',
+      '--bg-secondary': '#0B0D13',
+      '--surface-card': 'rgba(18, 20, 28, 0.72)',
+      '--surface-elevated': 'rgba(25, 28, 38, 0.84)',
+      '--border-subtle': 'rgba(255, 255, 255, 0.09)',
+      '--border-accent': 'rgba(220, 38, 38, 0.36)',
+      '--accent': '#DC2626',
+      '--accent-bright': '#EF4444',
+      '--accent-soft': 'rgba(220, 38, 38, 0.14)',
+      '--text-primary': '#F4F4F5',
+      '--text-muted': '#A1A1AA',
+      '--radius-card': '1.25rem',
+      '--radius-btn': '0.75rem',
+      '--font-heading': BASE_FONTS.display,
+      '--font-body': BASE_FONTS.sans
+    },
+    pattern: 'dots',
+    glow: '0 8px 34px -14px rgba(220, 38, 38, 0.36)'
+  }
+];
+
+export const DEFAULT_TEMPLATE_ID = 'obsidian-crimson';
+
+export function getTemplateById(id) {
+  return (
+    TEMPLATE_PRESETS.find((t) => t.id === id) ||
+    TEMPLATE_PRESETS.find((t) => t.id === DEFAULT_TEMPLATE_ID)
+  );
+}
+
+export function applyTemplateToDocument(templateId) {
+  if (typeof document === 'undefined') return getTemplateById(templateId);
+  const preset = getTemplateById(templateId);
+  const root = document.documentElement;
+  root.setAttribute('data-template', preset.id);
+  root.setAttribute('data-layout-variant', preset.layoutVariant || 'default');
+  root.setAttribute('data-bg-pattern', preset.pattern || 'grid');
+
+  Object.entries(preset.vars).forEach(([key, value]) => {
+    root.style.setProperty(key, value);
+  });
+  if (!preset.vars['--accent-fg']) {
+    root.style.setProperty('--accent-fg', '#FFFFFF');
+  }
+  root.style.setProperty('--card-glow', preset.glow || 'none');
+  return preset;
+}

@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #08080a;
+  --bg-secondary: #0d0d11;
+  --surface-card: #121216;
+  --surface-elevated: #16161b;
+  --border-subtle: #27272a;
+  --border-accent: rgba(220, 38, 38, 0.30);
+  --accent: #dc2626;
+  --accent-bright: #ef4444;
+  --accent-soft: rgba(220, 38, 38, 0.12);
+  --accent-fg: #ffffff;
+  --text-primary: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --radius-card: 1rem;
+  --radius-btn: 0.5rem;
+  --font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --card-glow: 0 0 28px -10px rgba(220, 38, 38, 0.38);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    @apply antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Dynamic Background Patterns driven by data-bg-pattern */
+.tech-grid-bg {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% 0%, var(--accent-soft), transparent 72%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+html[data-bg-pattern="none"] .tech-grid-bg {
+  background-image: radial-gradient(ellipse 65% 38% at 50% 0%, var(--accent-soft), transparent 75%);
+  background-size: 100% 100%;
+}
+
+html[data-bg-pattern="dots"] .tech-grid-bg {
+  background-image:
+    radial-gradient(ellipse 65% 38% at 50% 0%, var(--accent-soft), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+html[data-bg-pattern="carbon"] .tech-grid-bg {
+  background-image:
+    radial-gradient(ellipse 65% 38% at 50% 0%, var(--accent-soft), transparent 72%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 8px);
+  background-size: 100% 100%, 100% 100%;
+}
+
+html[data-bg-pattern="radial"] .tech-grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 15%, var(--accent-soft), transparent 45%),
+    radial-gradient(circle at 80% 10%, var(--accent-soft), transparent 40%);
+  background-size: 100% 100%;
+}
+
+/* Dynamic Cyber Cards driven by active template variables */
+.cyber-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.cyber-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--card-glow);
+}
+
+.cyber-card-red {
+  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface-card) 58%);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.cyber-card-red:hover {
+  border-color: var(--accent-bright);
+  box-shadow: var(--card-glow);
+}
+
+html[data-layout-variant="glass"] .cyber-card,
+html[data-layout-variant="glass"] .cyber-card-red {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html[data-layout-variant="brutalist"] .cyber-card,
+html[data-layout-variant="brutalist"] .cyber-card-red {
+  border-width: 2px;
+}
+
+/* Utility classes wired to template variables */
+.tpl-bg {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.tpl-bg-alt {
+  background-color: var(--bg-secondary);
+}
+
+.tpl-border {
+  border-color: var(--border-subtle);
+}
+
+.tpl-border-accent {
+  border-color: var(--border-accent);
+}
+
+.tpl-text-muted {
+  color: var(--text-muted);
+}
+
+.tpl-text-accent {
+  color: var(--accent-bright);
+}
+
+.tpl-btn-accent {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border-radius: var(--radius-btn);
+  box-shadow: var(--card-glow);
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.tpl-btn-accent:hover {
+  background-color: var(--accent-bright);
+}
+
+.tpl-btn-ghost {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: var(--radius-btn);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tpl-btn-ghost:hover {
+  border-color: var(--border-accent);
+  color: var(--accent-bright);
+}
+
+.tpl-badge-accent {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-bright);
+}
+
+.hacker-glow {
+  box-shadow: var(--card-glow);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease-out both;
+}
